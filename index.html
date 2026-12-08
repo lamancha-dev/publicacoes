@@ -379,6 +379,16 @@ const BRANDS = {
         titulo:{label:'Título', ex:'A PAUTA faz as médias por período sozinha.'},
         texto:{label:'Texto', ex:'Lance as classificações e a PAUTA faz as contas. Os gráficos aparecem logo.'},
         assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
+      {id:'ditado', nome:'Novidade: notas ditadas',
+        kicker:'Novidade',
+        titulo:{label:'Título', ex:'A PAUTA já aceita notas ditadas.'},
+        texto:{label:'Texto', ex:'Fale a classificação em voz alta e a PAUTA escreve por si, sem tirar as mãos do teste que está a corrigir.'},
+        assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
+      {id:'atitudes', nome:'Novidade: editar atitudes',
+        kicker:'Novidade',
+        titulo:{label:'Título', ex:'Agora também dá para editar as atitudes.'},
+        texto:{label:'Texto', ex:'Ajuste a classificação de atitudes a qualquer momento, sem ter de refazer a avaliação toda.'},
+        assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
       {id:'promo', nome:'Peça a sua licença',
         kicker:'Fim de período',
         titulo:{label:'Título', ex:'Fim de período sem dores de cabeça'},
@@ -770,6 +780,8 @@ function legendaIG(){
       case 'humor': return `${L(d.titulo)}\n\n${L(d.texto)} 😅\n\nQuem nunca? Marque um colega que precisa da PAUTA — ainda vai a tempo de fechar esta pauta sem sufoco.\n\n${fim}\n\n${tags} #vidadeprofessor #epocadeavaliacoes`;
       case 'promo4': return `😱 ${L(d.titulo)}\n\n${L(d.texto)}\n\nÉ só escolher: continuar assim, ou experimentar a PAUTA já hoje.\n\n${fim}\n\n${tags} #vidadeprofessor #epocadeavaliacoes`;
       case 'dica': return `💡 ${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #dica`;
+      case 'ditado': return `🎙️ ${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #novidade`;
+      case 'atitudes': return `📝 ${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #novidade`;
       case 'promo': return `${L(d.titulo)}\n\n${L(d.texto)}\n\n${fim}\n\n${tags} #epocadeavaliacoes`;
       case 'store': return `🎉 ${L(d.titulo)}\n\n${L(d.texto)}\n\nProcure «PAUTA» na Microsoft Store ou aceda a apps.microsoft.com/detail/9NWXQXFPZ3T6\n\nQuer a licença? Escreva para pautavaliacao@gmail.com.\n\n${tags} #microsoftstore`;
       case 'testemunho': return `${L(d.titulo)} 🙋‍♀️\n\n${L(d.texto)}\n\nNão é só mais uma app: é a ferramenta que eu própria uso todas as semanas.\n\n${fim}\n\n${tags} #funcionamesmo`;
