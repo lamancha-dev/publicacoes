@@ -370,22 +370,22 @@ const BRANDS = {
         texto:{label:'Depois', ex:'Lança as notas, a aplicação faz as contas, e o serão é seu outra vez. Qual destes dois já foi o seu fim de semana?'},
         assin:{label:'Botão (opcional)', ex:'Experimente a PAUTA'}},
       {id:'testemunho', nome:'Fui eu que a fiz',
-        kicker:'Já experimentei',
+        kicker:'Já experimentei', icone:'🙋‍♀️',
         titulo:{label:'Frase de abertura', ex:'Uso a PAUTA nas minhas 4 turmas, todos os períodos.'},
         texto:{label:'Texto', ex:'Fui eu que a criei e sou a primeira a confiar nela. Poupa-me horas de contas e de acertos — e funciona mesmo.'},
         assin:{label:'Assinatura', ex:'Antónia Mancha, professora de Português'}},
       {id:'dica', nome:'Dica / funcionalidade',
-        kicker:'Sabia que…',
+        kicker:'Sabia que…', icone:'💡',
         titulo:{label:'Título', ex:'A PAUTA faz as médias por período sozinha.'},
         texto:{label:'Texto', ex:'Lance as classificações e a PAUTA faz as contas. Os gráficos aparecem logo.'},
         assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
       {id:'ditado', nome:'Novidade: notas ditadas',
-        kicker:'Novidade',
+        kicker:'Novidade', icone:'🎙️',
         titulo:{label:'Título', ex:'A PAUTA já aceita notas ditadas.'},
         texto:{label:'Texto', ex:'Fale a classificação em voz alta e a PAUTA escreve por si, sem tirar as mãos do teste que está a corrigir.'},
         assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
       {id:'atitudes', nome:'Novidade: editar atitudes',
-        kicker:'Novidade',
+        kicker:'Novidade', icone:'📝',
         titulo:{label:'Título', ex:'Agora também dá para editar as atitudes.'},
         texto:{label:'Texto', ex:'Ajuste a classificação de atitudes a qualquer momento, sem ter de refazer a avaliação toda.'},
         assin:{label:'Botão (opcional)', ex:'Saiba mais'}},
@@ -395,17 +395,17 @@ const BRANDS = {
         texto:{label:'Texto', ex:'Médias por período, gráficos e grelhas impressas, tudo no mesmo sítio. Licença pessoal, pagamento único.'},
         assin:{label:'Botão (opcional)', ex:'Peça a sua licença'}},
       {id:'experimente', nome:'Experimente grátis',
-        kicker:'Experimente já',
+        kicker:'Experimente já', icone:'✨',
         titulo:{label:'Título', ex:'Avalie uma turma inteira sem pagar nada'},
         texto:{label:'Texto', ex:'A demonstração é a aplicação a sério, só que com uma turma fictícia. Nada fica guardado — experimente hoje mesmo, sem instalar nada.'},
         assin:{label:'Botão (opcional)', ex:'Experimente grátis → link na bio'}},
       {id:'tutoriais', nome:'Vídeos-tutorial',
-        kicker:'Passo a passo',
+        kicker:'Passo a passo', icone:'🎥',
         titulo:{label:'Título', ex:'Veja-me a usar a PAUTA, passo a passo'},
         texto:{label:'Texto', ex:'Pôs onze vídeos curtos no site, um por cada tarefa: adicionar alunos, criar um momento de avaliação, fazer as sínteses, comparar turmas e muito mais.'},
         assin:{label:'Botão (opcional)', ex:'Veja os vídeos → link na bio'}},
       {id:'store', nome:'Já na Microsoft Store',
-        kicker:'Novidade',
+        kicker:'Novidade', icone:'🎉',
         titulo:{label:'Título', ex:'A PAUTA já está na Microsoft Store'},
         texto:{label:'Texto', ex:'Experimente gratuitamente com uma turma fictícia. Para usar com turmas reais, é só adquirir a licença pessoal.'},
         assin:{label:'Botão (opcional)', ex:'Procure «PAUTA» na Store'}}
@@ -697,6 +697,20 @@ function drawPauta(W,H,d,t,v,k){
       ctx.fillStyle=v.pillInk; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(kt, mx+30, ky+34);
       ctx.textBaseline='alphabetic'; setLS('0px');
     });
+  }
+  // selo com ícone grande, para chamar a atenção (modelos com "icone" definido)
+  if(t.icone){
+    const pI=P(nextStart(0.6),0.6);
+    if(pI>0){
+      const ix=W-mx-76, iy=ky+32, ir=76;
+      ctx.save(); ctx.globalAlpha=pI;
+      const sc=0.7+0.3*pI; ctx.translate(ix,iy); ctx.scale(sc,sc); ctx.translate(-ix,-iy);
+      ctx.fillStyle='rgba(0,0,0,0.15)'; ctx.beginPath(); ctx.arc(ix+4,iy+8,ir,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#FFFFFF'; ctx.beginPath(); ctx.arc(ix,iy,ir,0,Math.PI*2); ctx.fill();
+      ctx.font='76px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(t.icone, ix, iy+6);
+      ctx.textBaseline='alphabetic'; ctx.restore();
+    }
   }
   const fy = story ? H-170 : H-100, logo=logoImg();
 
